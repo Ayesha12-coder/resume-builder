@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MyCv Creator</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="login-section">
+            <div class="logo">
+                <h1>Login</h1>
+                <p class="welcome-text">Welcome back to MyCv Creator</p>
+            </div>
+            
+            <button class="google-btn">
+                <img src="https://img.icons8.com/color/16/000000/google-logo.png" alt="Google">
+                Continue with Google
+            </button>
+            
+            <div class="divider">
+                <span>or</span>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <div class="error-message" id="emailError">Please enter a valid email address.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError">Password is required.</div>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn"><a href="index.html">Login</a></button>
+            </form>
+            
+            <div class="signup-link">
+                Don't have an account? <a href="#">Create Account</a>
+            </div>
+            
+            <div class="security-note">
+                <i class="fas fa-shield-alt"></i>
+                <span>Your data is securely encrypted</span>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-content">
+                <div class="brand-logo">
+                    <h2><i class="fas fa-file-alt"></i> MyCv Creator</h2>
+                </div>
+                
+                <div class="info-text">
+                    <p>Access your professional CV builder. Update your profile, explore new templates, and continue your job search with our advanced tools.</p>
+                </div>
+                
+                <div class="user-stats">
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat">
+                        <h3>98%</h3>
+                        <p>Job Success Rate</p>
+                    </div>
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Templates Available</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"MyCv Creator helped me land my dream job in just 2 weeks. The templates are professional and easy to customize."</p>
+                    </div>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <p>Marketing Manager</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="signup-btn">
+                    <i class="fas fa-user-plus"></i> Create Free Account
+                </button>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="login.js"></script>
+</body>
+</html>

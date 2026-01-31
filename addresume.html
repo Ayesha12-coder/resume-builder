@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - MyCv Creator</title>
+    <link rel="stylesheet" href="addresume.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>zety</h1>
+                <span class="subtitle">Resume Builder</span>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html">Home</a></li>
+                    <li class="nav-item"><a href="signup.html">Signup</a></li>
+                    <li class="nav-item"><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="builder-container">
+            <!-- Left Side: Resume Form -->
+            <div class="form-section">
+                <h2 class="form-title">Build Your Professional Resume</h2>
+                <p class="form-subtitle">Fill in your details below and preview your resume in real-time</p>
+                
+                <form id="resumeForm">
+                    <!-- Personal Information -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-user"></i> Personal Information
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title *</label>
+                                <input type="text" id="jobTitle" name="jobTitle" placeholder="Software Developer" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" name="address" placeholder="New York, NY">
+                            </div>
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn Profile</label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileImage">Profile Image (Optional)</label>
+                            <div class="image-upload">
+                                <input type="file" id="profileImage" name="profileImage" accept="image/*" class="file-input">
+                                <label for="profileImage" class="upload-btn">
+                                    <i class="fas fa-cloud-upload-alt"></i> Choose Image
+                                </label>
+                                <span class="file-name" id="fileName">No file chosen</span>
+                            </div>
+                            <div class="image-preview" id="imagePreview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Summary -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-file-alt"></i> Profile Summary
+                        </h3>
+                        <div class="form-group">
+                            <label for="summary">Professional Summary *</label>
+                            <textarea id="summary" name="summary" rows="4" placeholder="Enter a brief professional summary highlighting your key achievements and career objectives..." required></textarea>
+                            <div class="char-count"><span id="summaryCount">0</span>/500 characters</div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-graduation-cap"></i> Education
+                            <button type="button" class="add-btn" id="addEducation">+ Add Education</button>
+                        </h3>
+                        <div class="education-list" id="educationList">
+                            <!-- Education items will be added here -->
+                            <div class="education-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Degree/Diploma *</label>
+                                        <input type="text" name="degree[]" placeholder="Bachelor of Science in Computer Science" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>University/College *</label>
+                                        <input type="text" name="university[]" placeholder="University of Technology" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Graduation Year *</label>
+                                        <input type="text" name="gradYear[]" placeholder="2020" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>GPA/Score</label>
+                                        <input type="text" name="gpa[]" placeholder="3.8/4.0">
+                                    </div>
+                                </div>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Work Experience -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-briefcase"></i> Work Experience
+                            <button type="button" class="add-btn" id="addExperience">+ Add Experience</button>
+                        </h3>
+                        <div class="experience-list" id="experienceList">
+                            <!-- Experience items will be added here -->
+                            <div class="experience-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Job Title *</label>
+                                        <input type="text" name="jobTitleExp[]" placeholder="Software Developer" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company *</label>
+                                        <input type="text" name="company[]" placeholder="Tech Solutions Inc." required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Start Date *</label>
+                                        <input type="text" name="startDate[]" placeholder="Jan 2020" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>End Date</label>
+                                        <input type="text" name="endDate[]" placeholder="Present">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Responsibilities & Achievements *</label>
+                                    <textarea name="responsibilities[]" rows="3" placeholder="Describe your responsibilities and achievements..." required></textarea>
+                                </div>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-tools"></i> Skills
+                        </h3>
+                        <div class="form-group">
+                            <label for="skills">Add Skills (comma separated) *</label>
+                            <input type="text" id="skills" name="skills" placeholder="JavaScript, React, Node.js, Python, Project Management" required>
+                            <div class="skills-tags" id="skillsTags"></div>
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-project-diagram"></i> Projects
+                            <button type="button" class="add-btn" id="addProject">+ Add Project</button>
+                        </h3>
+                        <div class="project-list" id="projectList">
+                            <!-- Project items will be added here -->
+                            <div class="project-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Project Name *</label>
+                                        <input type="text" name="projectName[]" placeholder="E-commerce Website" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Technologies Used</label>
+                                        <input type="text" name="projectTech[]" placeholder="React, Node.js, MongoDB">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Project Description *</label>
+                                    <textarea name="projectDesc[]" rows="3" placeholder="Describe the project and your contributions..." required></textarea>
+                                </div>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="form-group-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-certificate"></i> Certifications
+                            <button type="button" class="add-btn" id="addCertification">+ Add Certification</button>
+                        </h3>
+                        <div class="certification-list" id="certificationList">
+                            <!-- Certification items will be added here -->
+                            <div class="certification-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Certification Name *</label>
+                                        <input type="text" name="certName[]" placeholder="AWS Certified Developer" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Issuing Organization</label>
+                                        <input type="text" name="certOrg[]" placeholder="Amazon Web Services">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date Earned</label>
+                                        <input type="text" name="certDate[]" placeholder="2023">
+                                    </div>
+                                </div>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-preview" id="previewBtn">
+                            <i class="fas fa-eye"></i> Preview Resume
+                        </button>
+                        <button type="submit" class="btn-build" id="buildBtn">
+                            <i class="fas fa-file-download"></i> Build Resume & Download
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Resume Preview -->
+            <div class="preview-section">
+                <h2 class="preview-title">Resume Preview</h2>
+                <p class="preview-subtitle">Your resume will appear here</p>
+                
+                <div class="resume-preview" id="resumePreview">
+                    <!-- Resume template will be generated here -->
+                    <div class="resume-template">
+                        <div class="resume-header">
+                            <div class="header-left">
+                                <h1 class="resume-name">John Doe</h1>
+                                <h2 class="resume-title">Software Developer</h2>
+                            </div>
+                            <div class="header-right">
+                                <div class="contact-info">
+                                    <p><i class="fas fa-envelope"></i> john.doe@example.com</p>
+                                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> New York, NY</p>
+                                    <p><i class="fab fa-linkedin"></i> linkedin.com/in/johndoe</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-body">
+                            <!-- Profile Summary -->
+                            <div class="resume-section">
+                                <h3 class="section-title"><i class="fas fa-user"></i> Profile Summary</h3>
+                                <p class="section-content summary-content">Experienced software developer with 5+ years in web application development. Skilled in JavaScript, React, and Node.js. Passionate about creating efficient, scalable solutions.</p>
+                            </div>
+                            
+                            <!-- Education -->
+                            <div class="resume-section">
+                                <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+                                <div class="section-content">
+                                    <div class="education-item">
+                                        <h4>Bachelor of Science in Computer Science</h4>
+                                        <p class="institution">University of Technology</p>
+                                        <p class="details">Graduated: 2020 | GPA: 3.8/4.0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Work Experience -->
+                            <div class="resume-section">
+                                <h3 class="section-title"><i class="fas fa-briefcase"></i> Work Experience</h3>
+                                <div class="section-content">
+                                    <div class="experience-item">
+                                        <h4>Software Developer</h4>
+                                        <p class="company">Tech Solutions Inc.</p>
+                                        <p class="duration">Jan 2020 - Present</p>
+                                        <p class="responsibilities">Developed and maintained web applications using React and Node.js. Collaborated with cross-functional teams to deliver high-quality software solutions.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Skills -->
+                            <div class="resume-section">
+                                <h3 class="section-title"><i class="fas fa-tools"></i> Skills</h3>
+                                <div class="skills-list">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">Project Management</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Projects -->
+                            <div class="resume-section">
+                                <h3 class="section-title"><i class="fas fa-project-diagram"></i> Projects</h3>
+                                <div class="section-content">
+                                    <div class="project-item">
+                                        <h4>E-commerce Website</h4>
+                                        <p class="tech">Technologies: React, Node.js, MongoDB</p>
+                                        <p class="description">Developed a full-stack e-commerce platform with user authentication, payment integration, and admin dashboard.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Certifications -->
+                            <div class="resume-section">
+                                <h3 class="section-title"><i class="fas fa-certificate"></i> Certifications</h3>
+                                <div class="section-content">
+                                    <div class="certification-item">
+                                        <h4>AWS Certified Developer</h4>
+                                        <p class="organization">Amazon Web Services</p>
+                                        <p class="date">Issued: 2023</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-actions">
+                    <button class="btn-download" id="downloadPdf">
+                        <i class="fas fa-file-pdf"></i> Download as PDF
+                    </button>
+                    <button class="btn-print" id="printResume">
+                        <i class="fas fa-print"></i> Print Resume
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="addresume.js"></script>
+</body>
+</html>

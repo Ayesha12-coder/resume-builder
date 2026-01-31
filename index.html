@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zety - Free Resume Templates for 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+      <!-- Update this in index.html -->
+<header class="header">
+    <div class="logo">
+        <h1>MyCv Creator</h1>
+    </div>
+    <nav class="nav">
+        <!-- Search Bar in Navbar -->
+        <div class="nav-search" id="navSearch">
+            <input type="text" placeholder="Search resumes..." id="globalSearchInput">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="addresume.html">Add Resume</a></li>
+            <li class="nav-item"><a href="viewResume.html">View Resumes</a></li>
+            <li class="nav-item"><a href="templates.html">Templates</a></li>
+            <li class="nav-item" id="userMenu" style="display: none;">
+                <a href="#" id="userName"></a>
+                <div class="dropdown">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="login.html" id="loginLink">Login</a></li>
+            <li class="nav-item"><a href="signup.html" id="signupLink">Signup</a></li>
+        </ul>
+    </nav>
+</header>
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="tagline">
+                <i class="fas fa-laptop"></i>
+                <i class="fas fa-mobile-alt"></i>
+                <i class="fas fa-tablet-alt"></i>
+                <span>WORKS ON ANY DEVICE</span>
+            </div>
+            
+            <h2 class="hero-title">Free Resume Templates for 2026</h2>
+            
+            <p class="hero-description">
+                Get hired faster with Zety's HR-approved resume templates. Choose your template, add ready-made content, and finish your resume in no time.
+            </p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="createResumeBtn">
+                <i class="fas fa-plus-circle"></i> <a href="signup.html">Create Your Resume</a>
+                </button>
+                <button class="btn btn-secondary" id="importResumeBtn">
+                    <i class="fas fa-file-import"></i> Import Existing Resume
+                </button>
+            </div>
+            
+            <!-- Resume Templates Preview -->
+            <div class="templates-preview">
+                <h3>Popular Resume Templates</h3>
+                <div class="templates-grid">
+                    <div class="template-card">
+                        <div class="template-preview modern">  <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=400&h=500&fit=crop&auto=format" alt="Modern Resume Template"></div>
+                        <p>Modern</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-preview professional"><img src="https://images.unsplash.com/photo-1549074862-6173e20d02a8?w=400&h=500&fit=crop&auto=format" alt="Professional Resume Template"></div>
+                        <p>Professional</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-preview creative"><img src="https://images.unsplash.com/photo-1614854262318-831574f15f1f?w-400&h=500&fit=crop&auto=format" alt="Creative Resume Template"></div>
+                        <p>Creative</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-preview minimalist"> <img src="https://images.unsplash.com/photo-1586232702178-f044c5f4d4b7?w-400&h=500&fit=crop&auto=format" alt="Minimalist Resume Template"></div>
+                        <p>Minimalist</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Resume Builder Started!</h3>
+                <p>You're on your way to creating a professional resume. Choose a template to get started.</p>
+                <button class="btn btn-primary" id="closeModalBtn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+                <!-- User Testimonials Section -->
+            <div class="testimonials-section">
+                <h2 class="testimonials-title">Hear From Our Users</h2>
+                <div class="divider-line"></div>
+                
+                <div class="testimonials-container">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="invited-badge">Invited</span>
+                        </div>
+                        <h3 class="review-title">I found it very easy to use...</h3>
+                        <p class="review-text">I found it very easy to use, loved it.</p>
+                        <div class="reviewer-info">
+                            <span class="reviewer-name">Miriam Nachil...</span>
+                            <span class="review-time">10 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="invited-badge">Invited</span>
+                        </div>
+                        <h3 class="review-title">sehr gut experience</h3>
+                        <p class="review-text">sehr gut experience</p>
+                        <div class="reviewer-info">
+                            <span class="reviewer-name">Sarra</span>
+                            <span class="review-time">13 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="invited-badge">Invited</span>
+                        </div>
+                        <h3 class="review-title">This website is amazing!</h3>
+                        <p class="review-text">This website is amazing! It literally helped me to create the perfect resume! From</p>
+                        <div class="reviewer-info">
+                            <span class="reviewer-name">Autumn Reona</span>
+                            <span class="review-time">17 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="invited-badge">Invited</span>
+                        </div>
+                        <h3 class="review-title">The Service is top</h3>
+                        <p class="review-text">The Service is top, but I needed just one Document.</p>
+                        <div class="reviewer-info">
+                            <span class="reviewer-name">Mirko Thieme</span>
+                            <span class="review-time">17 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="invited-badge">Invited</span>
+                        </div>
+                        <h3 class="review-title">Refund</h3>
+                        <p class="review-text">Customer service was great, she was so helpful and nice.</p>
+                        <div class="reviewer-info">
+                            <span class="reviewer-name">MARTLINE SEYM...</span>
+                            <span class="review-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonials-footer">
+                    <p class="rating-summary">
+                        Rated <strong>4.2 / 5</strong> based on <strong>11,587 reviews</strong>. 
+                        Showing our <strong>4 & 5 star reviews</strong>.
+                    </p>
+                    <div class="trustpilot">
+                        <span class="trustpilot-text">Trustpilot</span>
+                        <div class="trustpilot-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Free Resume Examples Section -->
+            <div class="resume-examples-section">
+                <h2 class="examples-title">Free Resume Examples for Popular Job Titles</h2>
+                <p class="examples-subtitle">
+                    No matter your industry or experience level, our resume examples show how to craft a resume that gets noticed by employers.
+                </p>
+                
+                <div class="examples-container">
+                    <div class="examples-list">
+                        <div class="job-example">
+                            <h3 class="job-title">Customer service</h3>
+                            <ul class="example-features">
+                                <li>The resume summary highlights skills like CRM systems and team collaboration—both important for customer service jobs.</li>
+                                <li>The work history shows steady career growth in customer service over the last eight years.</li>
+                                <li>The certifications section shows the job seeker's dedication to improving their skills.</li>
+                            </ul>
+                            <button class="view-resume-btn">View Customer Service Resume</button>
+                        </div>
+                        
+                        <!-- You can add more job examples here -->
+                        <div class="job-example-preview">
+                            <p>More examples coming soon: Marketing, Software Developer, Healthcare, Finance, Education, and more.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-preview">
+                        <div class="resume-header">
+                            <h3 class="resume-name">Jared Whitman</h3>
+                            <div class="resume-contact">
+                                <div class="contact-item">
+                                    <strong>Address</strong>
+                                    <span>2022-06 - 2025-08</span>
+                                </div>
+                                <div class="contact-item">
+                                    <strong>Phone</strong>
+                                    <span>(555)555-5555</span>
+                                </div>
+                                <div class="contact-item">
+                                    <strong>E-mail</strong>
+                                    <span>jared@whitman.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-sections">
+                            <div class="resume-column">
+                                <div class="resume-section">
+                                    <h4>Skills</h4>
+                                    <ul class="skills-list">
+                                        <li>Effective communication</li>
+                                        <li>Problem-solving</li>
+                                        <li>CRM software proficiency</li>
+                                        <li>Customer engagement</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="resume-section">
+                                    <h4>Languages</h4>
+                                    <div class="languages">
+                                        <div class="language-item">
+                                            <span>Beginner (A1)</span>
+                                            <div class="language-level">
+                                                <div class="level-bar" style="width: 25%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="language-item">
+                                            <span>Intermediate (A2)</span>
+                                            <div class="language-level">
+                                                <div class="level-bar" style="width: 50%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="language-item">
+                                            <span>Advanced (B1)</span>
+                                            <div class="language-level">
+                                                <div class="level-bar" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="resume-section">
+                                    <h4>Education</h4>
+                                    <ul class="education-list">
+                                        <li><strong>Master of Business Administration:</strong> Business Administration</li>
+                                        <li><strong>Bachelor of Arts:</strong> Communication</li>
+                                        <li><strong>City State University</strong> - Urbanville, Illinois</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="resume-section">
+                                    <h4>Activities</h4>
+                                    <ul class="activities-list">
+                                        <li>Volunteered at local community center</li>
+                                        <li>Organized annual charity event</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="resume-column">
+                                <div class="resume-section">
+                                    <h4>Work History</h4>
+                                    <div class="work-history-container">
+                                        <div class="work-history-list">
+                                            <div class="work-item">Director of Sales & Marketing, Company A</div>
+                                            <div class="work-item">Manager of Sales & Marketing, Company B</div>
+                                            <div class="work-item">Team Lead, Company C</div>
+                                            <div class="work-item">Team Member, Company D</div>
+                                            <div class="work-item">Team Member, Company E</div>
+                                            <div class="work-item">Team Member, Company F</div>
+                                            <div class="work-item">Team Member, Company G</div>
+                                            <div class="work-item">Team Member, Company H</div>
+                                            <div class="work-item">Team Member, Company I</div>
+                                            <div class="work-item">Team Member, Company J</div>
+                                            <div class="work-item">Team Member, Company K</div>
+                                            <div class="work-item">Team Member, Company L</div>
+                                            <div class="work-item">Team Member, Company M</div>
+                                            <div class="work-item">Team Member, Company N</div>
+                                        </div>
+                                        <button class="show-more-btn" id="showMoreWork">Show More (+25)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resume Help Section -->
+            <div class="resume-help-section">
+                <h2 class="resume-help-title">Resume Help</h2>
+                <p class="resume-help-subtitle">
+                    Expert guides and tips to help you create a standout resume and land your dream job.
+                </p>
+                
+                <div class="resume-help-grid">
+                    <!-- Article 1 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Resume Writing">
+                            <span class="article-category">Resume Help</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">How to Write a Resume for a Job (Examples & Guide)</h3>
+                            <p class="article-excerpt">Learn the step-by-step process of creating a professional resume that gets noticed by employers with our comprehensive guide.</p>
+                            <div class="article-meta">
+                                <span class="read-time">8 min read</span>
+                                <span class="article-date">Updated: Jan 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 2 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Professional Introduction">
+                            <span class="article-category category-career">Career Advices</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">How to Introduce Yourself Professionally: Examples 2026</h3>
+                            <p class="article-excerpt">Master the art of professional introductions with real-world examples and templates for various situations.</p>
+                            <div class="article-meta">
+                                <span class="read-time">6 min read</span>
+                                <span class="article-date">Updated: Jan 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 3 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cover Letter">
+                            <span class="article-category category-cover">Cover Letter Help</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">How to Write a Cover Letter for a Job</h3>
+                            <p class="article-excerpt">Create compelling cover letters that complement your resume and increase your chances of getting an interview.</p>
+                            <div class="article-meta">
+                                <span class="read-time">10 min read</span>
+                                <span class="article-date">Updated: Dec 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 4 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Resume Summary">
+                            <span class="article-category">Resume Help</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">50 Resume Summary Examples & How-To Guide</h3>
+                            <p class="article-excerpt">Browse 50+ professional summary examples and learn how to write one that captures your career highlights.</p>
+                            <div class="article-meta">
+                                <span class="read-time">12 min read</span>
+                                <span class="article-date">Updated: Dec 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 5 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Salary Negotiation">
+                            <span class="article-category category-career">Career Advices</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">How to Negotiate a Salary: 30+ Tips and Examples</h3>
+                            <p class="article-excerpt">Get the salary you deserve with our comprehensive guide to salary negotiation strategies and techniques.</p>
+                            <div class="article-meta">
+                                <span class="read-time">15 min read</span>
+                                <span class="article-date">Updated: Nov 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 6 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://img.freepik.com/free-vector/people-cats-work-illustration_1284-56292.jpg?semt=ais_hybrid&w=740&q=80" alt="Cover Letter Format">
+                            <span class="article-category category-cover">Cover Letter Help</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">How to Format a Cover Letter: Examples & Templates 2026</h3>
+                            <p class="article-excerpt">Learn the proper formatting for cover letters with downloadable templates and real examples.</p>
+                            <div class="article-meta">
+                                <span class="read-time">7 min read</span>
+                                <span class="article-date">Updated: Nov 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 7 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Resume Format">
+                            <span class="article-category">Resume Help</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">The Best Resume Format to Get a Job in 2026</h3>
+                            <p class="article-excerpt">Discover which resume format works best for your experience level and industry in the current job market.</p>
+                            <div class="article-meta">
+                                <span class="read-time">9 min read</span>
+                                <span class="article-date">Updated: Oct 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Article 8 -->
+                    <div class="help-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Self Description">
+                            <span class="article-category category-career">Career Advices</span>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">100+ Good Words to Describe Yourself in 2026</h3>
+                            <p class="article-excerpt">Expand your vocabulary with powerful words to describe your skills, personality, and achievements.</p>
+                            <div class="article-meta">
+                                <span class="read-time">11 min read</span>
+                                <span class="article-date">Updated: Oct 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                  
+
+                </div>
+                
+                <div class="view-all-container">
+                    <button class="view-all-btn">View All Articles</button>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2 class="faq-title">Frequently Asked Questions About Zety's Resume Templates</h2>
+                
+                <div class="faq-container">
+                    <div class="faq-item open">
+                        <div class="faq-question">
+                            <h3>Where can I get a free resume template?</h3>
+                            <span class="faq-toggle">−</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Zety offers several ways to access free resume templates:</p>
+                            <ul>
+                                <li><strong>Free downloadable templates</strong>: On our template grid at the top of this page, you'll find templates labeled "Free." You can also find them using our filters. Download them instantly in PDF or DOCX format—no signup required. They're modern, professional, and fully ATS-friendly.</li>
+                                <li><strong>More free options in the builder</strong>: You can also use any of our templates on the builder. Create your resume, fill in your details, and download the written content for free in TXT format to edit in any word processor.</li>
+                            </ul>
+                            <p>If you prefer to download your resume as a PDF or Word doc file, you'll need a paid plan starting at $1.95 (with a 14-day money-back guarantee). Paid plans also unlock access to more features and all our premium designs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How can I choose the best resume template in 2026?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Why are Zety's resume templates the best for preparing your job application?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Should I use a template for a resume?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Does Zety have templates for a resume with no experience?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I write a resume using a resume template?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is Zety really free?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is Zety safe to use?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Can I contact Zety easily if I need help with my account?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I avoid job scams and fraud during my job search?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Answer will appear here when expanded...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Footer Section -->
+            <footer class="footer-section">
+                <div class="footer-content">
+                    <!-- Top Section -->
+                    <div class="footer-top">
+                        <div class="footer-brand">
+                            <h2 class="footer-logo">zety</h2>
+                            <p class="footer-description">
+                                Zety's resume templates and job-winning resume builder and cover letter generator are powered by the best career experts and data-driven career insights.
+                            </p>
+                            <button class="footer-create-btn">Create My Resume</button>
+                        </div>
+                        
+                        <div class="footer-contact">
+                            <h3>Call us:</h3>
+                            <p class="phone-number">800-985-7561</p>
+                            <h3>Email:</h3>
+                            <p class="email-address">support@zety.com</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Divider -->
+                    <div class="footer-divider"></div>
+                    
+                    <!-- Middle Section -->
+                    <div class="footer-middle">
+                        <!-- RESUME Column -->
+                        <div class="footer-column">
+                            <h3 class="column-title">RESUME</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">Resume Builder</a></li>
+                                <li><a href="#">Resume Templates</a></li>
+                                <li><a href="#">Resume Checker</a></li>
+                                <li><a href="#">Resume Examples</a></li>
+                                <li><a href="#">Best Resume Format</a></li>
+                                <li><a href="#">How to Write a Resume</a></li>
+                                <li><a href="#">Resume Help</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- CV Column -->
+                        <div class="footer-column">
+                            <h3 class="column-title">CV</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">CV Builder</a></li>
+                                <li><a href="#">CV Templates</a></li>
+                                <li><a href="#">CV Examples</a></li>
+                                <li><a href="#">CV Format</a></li>
+                                <li><a href="#">How to Write a CV</a></li>
+                                <li><a href="#">CV Help</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- COVER LETTER Column -->
+                        <div class="footer-column">
+                            <h3 class="column-title">COVER LETTER</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">Cover Letter Builder</a></li>
+                                <li><a href="#">Cover Letter Templates</a></li>
+                                <li><a href="#">Cover Letter Examples</a></li>
+                                <li><a href="#">Cover Letter Format</a></li>
+                                <li><a href="#">How to Write a Cover Letter</a></li>
+                                <li><a href="#">Cover Letter Help</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- SUPPORT Column -->
+                        <div class="footer-column">
+                            <h3 class="column-title">SUPPORT</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Pricing</a></li>
+                                <li><a href="#">Contact</a></li>
+                                <li><a href="#">Editorial Guidelines</a></li>
+                                <li><a href="#">Media Mentions</a></li>
+                                <li><a href="#">Accessibility</a></li>
+                                <li><a href="#">Affiliates</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of service</a></li>
+                                <li><a href="#">Cookies & Tracking Policy</a></li>
+                                <li><a href="#">Do Not Sell or Share My Personal Information</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- CHOOSE YOUR REGION Column -->
+                        <div class="footer-column">
+                            <h3 class="column-title">CHOOSE YOUR REGION</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">English (IN)</a></li>
+                                <li><a href="#">English (UK)</a></li>
+                                <li><a href="#">English (US)</a></li>
+                                <li><a href="#">Deutsch</a></li>
+                                <li><a href="#">Español</a></li>
+                                <li><a href="#">Français (Canada)</a></li>
+                                <li><a href="#">Français (France)</a></li>
+                                <li><a href="#">Italiano</a></li>
+                                <li><a href="#">Polski</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Divider -->
+                    <div class="footer-divider"></div>
+                    
+                    <!-- Bottom Section -->
+                    <div class="footer-bottom">
+                        <p class="copyright">© 2026 Works Limited. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </footer>
+    <script src="script.js"></script>
+</body>
+</html>
